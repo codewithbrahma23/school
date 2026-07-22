@@ -1,7 +1,7 @@
 // components/layout/Layout.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import {
   FluentProvider,
   webLightTheme,
@@ -34,7 +34,32 @@ const useStyles = makeStyles({
 
 export default function Layout({ children }: LayoutProps) {
   const styles = useStyles();
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(true);
+
+  // ✅ Check if we're on mobile (screen width <= 768px)
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => {
+    // Only run in browser environment
+    if (typeof window !== "undefined") {
+      return window.innerWidth > 768; // Open on desktop, closed on mobile
+    }
+    return true; // Default for SSR
+  });
+
+  // ✅ Listen to window resize events
+  useEffect(() => {
+    const handleResize = () => {
+      const isDesktop = window.innerWidth > 768;
+      setIsSidebarOpen(isDesktop);
+    };
+
+    // Check on mount
+    handleResize();
+
+    // Add listener
+    window.addEventListener("resize", handleResize);
+
+    // Cleanup
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   return (
     <FluentProvider theme={webLightTheme}>
