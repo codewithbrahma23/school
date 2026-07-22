@@ -61,12 +61,14 @@ export default function Layout({ children }: LayoutProps) {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
+
   return (
     <FluentProvider theme={webLightTheme}>
       <div className={styles.root}>
         <Sidebar isOpen={isSidebarOpen} setIsOpen={setIsSidebarOpen} />
         <div className={styles.main}>
-          <Header toggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)} />
+          <Header toggleSidebar={toggleSidebar} />
           <div className={styles.content}>{children}</div>
         </div>
       </div>
