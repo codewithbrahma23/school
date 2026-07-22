@@ -13,11 +13,11 @@ import {
   MoneyRegular,
   ChartMultipleRegular,
   SettingsRegular,
-  BuildingShopRegular, // ✅ Changed from SchoolRegular
+  Building24Regular, // ✅ Changed from BuildingSchoolRegular
   BookRegular,
-  ClipboardText32Regular,
+  ClipboardLinkRegular,
   MailRegular,
-  MegaphoneRegular, // ✅ For announcements
+  MegaphoneRegular,
 } from "@fluentui/react-icons";
 import type { SidebarProps } from "@/types";
 
@@ -34,11 +34,12 @@ const useStyles = makeStyles({
     flexDirection: "column",
     transition: "transform 0.3s ease",
     zIndex: 1000,
-    "@media (max-width: 768px)": {
-      transform: "translateX(-100%)",
-      "&.open": {
-        transform: "translateX(0)",
-      },
+    transform: "translateX(-100%)",
+    "@media (min-width: 769px)": {
+      transform: "translateX(0)",
+    },
+    "&.open": {
+      transform: "translateX(0)",
     },
   },
   logo: {
@@ -85,6 +86,7 @@ const useStyles = makeStyles({
     color: tokens.colorNeutralForeground1,
     textDecoration: "none",
     transition: "all 0.2s ease",
+    cursor: "pointer",
     "&:hover": {
       backgroundColor: tokens.colorNeutralBackground2,
       transform: "translateX(4px)",
@@ -132,7 +134,7 @@ const menuItems: NavSection[] = [
     items: [
       { label: "Attendance", icon: CalendarRegular, href: "/attendance" },
       { label: "Fees", icon: MoneyRegular, href: "/fees" },
-      { label: "Exams", icon: ClipboardText32Regular, href: "/exams" },
+      { label: "Exams", icon: ClipboardLinkRegular, href: "/exams" },
       { label: "Reports", icon: ChartMultipleRegular, href: "/reports" },
     ],
   },
@@ -144,7 +146,7 @@ const menuItems: NavSection[] = [
         label: "Announcements",
         icon: MegaphoneRegular,
         href: "/announcements",
-      }, // ✅ Changed
+      },
     ],
   },
 ];

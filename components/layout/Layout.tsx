@@ -1,7 +1,7 @@
 // components/layout/Layout.tsx
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   FluentProvider,
   webLightTheme,
@@ -35,42 +35,36 @@ const useStyles = makeStyles({
 export default function Layout({ children }: LayoutProps) {
   const styles = useStyles();
 
-  // ✅ Initialize with a function to check screen size
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => {
-    // Only run in browser environment
-    if (typeof window !== "undefined") {
-      return window.innerWidth > 768;
-    }
-    return true;
-  });
+  // ✅ Start with false - sidebar closed by default
+  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
 
-  // ✅ Track whether user has manually toggled
-  const [isUserToggled, setIsUserToggled] = useState<boolean>(false);
+  // ✅ Use a ref to track if we've set initial state
+  const hasSetInitialState = useRef<boolean>(false);
 
-  // ✅ Handle window resize only if user hasn't manually toggled
+  // ✅ Handle window resize and initial state
   useEffect(() => {
-    // Don't auto-toggle if user has manually interacted
-    if (isUserToggled) return;
+    // ✅ Only run once to set initial state
+    if (!hasSetInitialState.current) {
+      hasSetInitialState.current = true;
+      const isDesktop = window.innerWidth > 768;
+      setIsSidebarOpen(isDesktop);
+    }
 
+    // ✅ Handle resize events
     const handleResize = () => {
       const isDesktop = window.innerWidth > 768;
       setIsSidebarOpen(isDesktop);
     };
 
-    // Check on mount
-    handleResize();
-
-    // Add listener
     window.addEventListener("resize", handleResize);
 
-    // Cleanup
-    return () => window.removeEventListener("resize", handleResize);
-  }, [isUserToggled]);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
-  // ✅ Manual toggle function
   const toggleSidebar = () => {
     setIsSidebarOpen(!isSidebarOpen);
-    setIsUserToggled(true); // Mark that user has manually toggled
   };
 
   return (

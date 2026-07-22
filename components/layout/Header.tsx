@@ -19,11 +19,11 @@ import {
 } from "@fluentui/react-components";
 import {
   SearchRegular,
-  AlertRegular, // ✅ Changed from BellRegular
+  Alert24Regular,
   PersonRegular,
   SettingsRegular,
   SignOutRegular,
-  NavigationRegular, // ✅ Changed from MenuRegular
+  Navigation24Regular,
 } from "@fluentui/react-icons";
 import type { HeaderProps } from "@/types";
 
@@ -96,7 +96,7 @@ export default function Header({ toggleSidebar }: HeaderProps) {
       <Button
         className={styles.menuButton}
         appearance="subtle"
-        icon={<NavigationRegular fontSize={20} />} // ✅ Changed from MenuRegular
+        icon={<Navigation24Regular fontSize={20} />}
         onClick={toggleSidebar}
       />
 
@@ -110,9 +110,7 @@ export default function Header({ toggleSidebar }: HeaderProps) {
 
       <div className={styles.actions}>
         <Tooltip content="Notifications" relationship="label">
-          <Button appearance="subtle" icon={<AlertRegular fontSize={20} />}>
-            {" "}
-            {/* ✅ Changed from BellRegular */}
+          <Button appearance="subtle" icon={<Alert24Regular fontSize={20} />}>
             <Badge
               className={styles.notificationBadge}
               appearance="filled"
