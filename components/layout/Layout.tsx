@@ -35,17 +35,23 @@ const useStyles = makeStyles({
 export default function Layout({ children }: LayoutProps) {
   const styles = useStyles();
 
-  // ✅ Check if we're on mobile (screen width <= 768px)
+  // ✅ Initialize with a function to check screen size
   const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(() => {
     // Only run in browser environment
     if (typeof window !== "undefined") {
-      return window.innerWidth > 768; // Open on desktop, closed on mobile
+      return window.innerWidth > 768;
     }
-    return true; // Default for SSR
+    return true;
   });
 
-  // ✅ Listen to window resize events
+  // ✅ Track whether user has manually toggled
+  const [isUserToggled, setIsUserToggled] = useState<boolean>(false);
+
+  // ✅ Handle window resize only if user hasn't manually toggled
   useEffect(() => {
+    // Don't auto-toggle if user has manually interacted
+    if (isUserToggled) return;
+
     const handleResize = () => {
       const isDesktop = window.innerWidth > 768;
       setIsSidebarOpen(isDesktop);
@@ -59,9 +65,13 @@ export default function Layout({ children }: LayoutProps) {
 
     // Cleanup
     return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  }, [isUserToggled]);
 
-  const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
+  // ✅ Manual toggle function
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
+    setIsUserToggled(true); // Mark that user has manually toggled
+  };
 
   return (
     <FluentProvider theme={webLightTheme}>
